@@ -2,7 +2,9 @@
 
 AI-powered mock interview coach. Pick a role, get an interview question, answer it, and receive a score with feedback.
 
-**Live demo:** coming soon
+**Live demo:** https://prepmate-yjhw.vercel.app
+
+*First load may take about a minute because of free hosting.*
 
 ## Features
 - Role-based interview questions (MERN, Frontend, Backend, Java, Python)
