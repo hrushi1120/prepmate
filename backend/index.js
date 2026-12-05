@@ -26,5 +26,32 @@ app.post("/api/question", async (req, res) => {
   }
 });
 
+app.post("/api/feedback", async (req, res) => {
+  try {
+    const { role, question, answer } = req.body;
+    if (!question || !answer) {
+      return res.status(400).json({ error: "question and answer are required" });
+    }
+
+    const prompt = `You are a strict but kind interviewer for a ${role} fresher role.
+Question: ${question}
+Candidate's answer: ${answer}
+
+Return JSON with exactly these keys:
+{"score": a number from 1 to 10, "strength": "one short sentence", "improvement": "one short sentence", "better_answer": "a model answer in 2-3 sentences"}`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents: prompt,
+      config: { responseMimeType: "application/json" },
+    });
+
+    res.json(JSON.parse(response.text));
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
