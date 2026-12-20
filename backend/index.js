@@ -18,6 +18,22 @@ mongoose
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
+function auth(req, res, next) {
+  const header = req.headers.authorization || "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : null;
+
+  if (!token) {
+    return res.status(401).json({ error: "Login required" });
+  }
+
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch (err) {
+    res.status(401).json({ error: "Invalid or expired token" });
+  }
+}
+
 app.get("/", (req, res) => res.send("PrepMate API is running"));
 
 app.post("/api/signup", async (req, res) => {
@@ -84,7 +100,8 @@ app.post("/api/login", async (req, res) => {
   }
 });
 
-app.post("/api/question", async (req, res) => {
+
+app.post("/api/question", auth, async (req, res) => {
   try {
     const { role } = req.body;
     const response = await ai.models.generateContent({
@@ -98,7 +115,7 @@ app.post("/api/question", async (req, res) => {
   }
 });
 
-app.post("/api/feedback", async (req, res) => {
+app.post("/api/feedback", auth, async (req, res) => {
   try {
     const { role, question, answer } = req.body;
     if (!question || !answer) {
