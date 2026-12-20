@@ -59,3 +59,34 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .fb { margin: 10px 0; line-height: 1.5; }
 .thinking { text-align: center; color: #6b7280; }
 .error { color: #991b1b; }
+
+.auth-form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.switch {
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+
+.userbar {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.linkbtn {
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: #4338ca;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  font-size: inherit;
+}
