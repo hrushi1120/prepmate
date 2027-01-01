@@ -56,4 +56,4 @@ AI-powered mock interview coach. Pick a role, get an interview question, answer 
 - Add a timer for each question
 
 ## Author
-Hrushi, [GitHub](https://github.com/hrushi1120)
+Hrushikesh, [GitHub](https://github.com/hrushi1120)
